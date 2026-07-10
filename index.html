@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Interactive charts of NIH grant abstract language, DEI themes, and Pangram classifications through FY2025."
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <title>NIH abstract trends</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main>
+      <section class="title-block shell" aria-labelledby="site-title">
+        <h1 id="site-title">NIH abstract trends FY2000-2025</h1>
+      </section>
+
+      <section class="section shell" aria-label="FY2025 term trends">
+
+        <figure class="figure" aria-labelledby="science-title">
+          <figcaption id="science-title">Scientific terms increasing in 2025</figcaption>
+          <div id="science-trends" class="scientific-chart" aria-label="Ten significant scientific terms, FY2000 through FY2025, on a logarithmic prevalence scale"></div>
+        </figure>
+
+        <figure class="figure" aria-labelledby="style-title">
+          <figcaption id="style-title">Writing terms increasing in 2025</figcaption>
+          <div id="style-trends" class="series-panel" aria-label="Ten significant writing-style terms, FY2000 through FY2025, on a logarithmic prevalence scale"></div>
+        </figure>
+      </section>
+
+      <section class="section shell" aria-labelledby="pangram-heading">
+        <figure class="figure" aria-labelledby="pangram-title">
+          <figcaption id="pangram-title">Detectable AI use (Pangram w/ sampling)</figcaption>
+          <div id="pangram-chart" class="chart chart-wide" role="img" aria-label="Pangram classification rates for 2016 through 2023, 2024, and 2025"></div>
+        </figure>
+      </section>
+
+      <section class="section shell" aria-labelledby="anchors-heading">
+        <figure class="figure" aria-labelledby="anchors-title">
+          <figcaption id="anchors-title">Gender and minority language</figcaption>
+          <div class="legend" aria-label="Chart legend">
+            <span><i class="swatch blue"></i>Minority</span>
+            <span><i class="swatch black"></i>Gender</span>
+          </div>
+          <div id="anchor-chart" class="chart chart-wide" role="img" aria-label="Annual prevalence of minority and gender in NIH grant abstracts, FY2000 through provisional FY2026"></div>
+        </figure>
+      </section>
+
+      <section class="section shell" aria-labelledby="dei-heading">
+        <figure class="figure" aria-labelledby="dei-rate-title">
+          <figcaption id="dei-rate-title">DEI wording and themes</figcaption>
+          <div class="legend" aria-label="Chart legend">
+            <span><i class="swatch blue"></i>Explicit DEI terms</span>
+            <span><i class="swatch black"></i>Masked classifier</span>
+          </div>
+          <div id="dei-rate-chart" class="chart chart-wide" role="img" aria-label="Annual explicit DEI and masked-classifier abstract rates from FY2000 through provisional FY2026"></div>
+        </figure>
+      </section>
+
+      <section class="section shell abstract-tool-section" aria-labelledby="abstract-tool-heading">
+        <h2 id="abstract-tool-heading">Test an abstract for DEI wording and themes</h2>
+        <form id="abstract-form" class="abstract-form">
+          <div class="abstract-label-row">
+            <label for="abstract-input">Abstract text</label>
+            <span id="sample-context"></span>
+          </div>
+          <textarea id="abstract-input" name="abstract" required spellcheck="true"></textarea>
+          <div class="abstract-actions">
+            <div class="abstract-buttons">
+              <button type="submit">Analyze abstract</button>
+              <button id="random-abstract" type="button">Random FY2000 sample</button>
+            </div>
+            <span>Analysis runs only in this browser.</span>
+          </div>
+        </form>
+        <div id="abstract-results" class="abstract-results" aria-live="polite">
+          <div class="abstract-result">
+            <span class="result-label">Explicit term matching</span>
+            <strong id="explicit-result">—</strong>
+            <span id="explicit-terms" class="result-detail"></span>
+          </div>
+          <div class="abstract-result">
+            <span class="result-label">Masked classifier</span>
+            <strong id="classifier-result">—</strong>
+            <span id="classifier-detail" class="result-detail"></span>
+          </div>
+        </div>
+        <div class="evidence-panel" aria-labelledby="evidence-heading">
+          <div class="evidence-heading-row">
+            <h3 id="evidence-heading">Classifier evidence</h3>
+            <span>Blue shading shows masked-classifier importance; solid blue marks explicit terms removed before scoring. Gray outlines mark the strongest sentences.</span>
+          </div>
+          <div id="classifier-evidence" class="evidence-sentences"></div>
+        </div>
+        <p class="abstract-caution">The classifier measures similarity to themes associated with declining DEI terms; it does not determine grant eligibility or intent.</p>
+      </section>
+    </main>
+
+    <div id="tooltip" class="tooltip" role="status" aria-live="polite"></div>
+    <script src="dashboard-data.js"></script>
+    <script src="dei-model.js"></script>
+    <script src="dei-classifier.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
